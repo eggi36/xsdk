@@ -15,6 +15,7 @@ all projects of eggi36 that use xsdk. Nothing is developed here: changes belong 
 |---|---|---|
 | [30](https://github.com/xenosworks/xsdk/pull/30) | The guide did not show with 480i, 576i and 1080i. A console without a picture over HDMI has 480i or 576i. Also the letterbox on narrow screens, and a hang when a display comes on after the program | `stable-1` |
 | [35](https://github.com/xenosworks/xsdk/pull/35) | Notifications of the system were in the wrong place, and squashed, over pictures as large as the output. Adds `xsdk_display_set_mode` and `xsdk_present_reset` | `stable-1` |
+| [12](https://github.com/xenosworks/xsdk/pull/12) | No socket worked (error 10013), because the `.xex` did not ask for the right to use ordinary connections. `tools/elf2xex.py` does that now. A project with a packer of its own has to set 0x40 in the system flags (header 0x30000) itself | `stable-2` |
 | [15](https://github.com/xenosworks/xsdk/pull/15) | The console could hang when one thread closed a socket that another one was using. File and socket slots were used again too early. Arguments that XAM does not accept are refused before. Contains 5 | `stable-2` |
 | [21](https://github.com/xenosworks/xsdk/pull/21) | The console could hang when another thread than the drawing one ended the program. Contains 14 | `stable-2` |
 | [27](https://github.com/xenosworks/xsdk/pull/27) | Data of a thread was freed before the destructors of `thread_local` objects used it. Newer than 10, which is the same | `stable-2` |

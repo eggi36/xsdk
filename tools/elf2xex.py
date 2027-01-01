@@ -75,8 +75,12 @@ PE_32BIT_MACHINE = 0x0100
 PE_OPTIONAL_HEADER_BYTES = 224
 PE_OPTIONAL_MAGIC = 0x10B
 PE_SUBSYSTEM_XBOX = 14
+# Readable and executable, without 0x20 for "contains code". Only the debug kernel of a devkit reads that (17489: 8009fd98
+# and 8009fa90), as it loads a module: it goes through the code of such a section and stops the console at each lwarx
+# without mtmsrd r13, 1 in front and each stwcx. without mtmsrd rX, 1 behind, as Microsoft's compiler writes them to keep
+# interrupts out. GCC's atomics, and with them most titles, have neither. The pages' rights come from the XEX header.
 PE_SECTION_FLAGS = {
-    SECTION_CODE: 0x60000020,
+    SECTION_CODE: 0x60000000,
     SECTION_READONLY: 0x40000040,
     SECTION_DATA: 0xC0000040,
 }

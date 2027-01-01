@@ -1,7 +1,7 @@
 # What this fork adds
 
 A copy of [xenosworks/xsdk](https://github.com/xenosworks/xsdk) with corrections that are not in its main branch yet, for
-all projects of eggi36 that use xsdk. Nothing is developed here: changes belong into the original.
+all projects of eggi36 that use xsdk. Own changes are rare and listed below: they belong into the original.
 
 | Branch or tag | Contents |
 |---|---|
@@ -19,6 +19,14 @@ all projects of eggi36 that use xsdk. Nothing is developed here: changes belong 
 | [15](https://github.com/xenosworks/xsdk/pull/15) | The console could hang when one thread closed a socket that another one was using. File and socket slots were used again too early. Arguments that XAM does not accept are refused before. Contains 5 | `stable-2` |
 | [21](https://github.com/xenosworks/xsdk/pull/21) | The console could hang when another thread than the drawing one ended the program. Contains 14 | `stable-2` |
 | [27](https://github.com/xenosworks/xsdk/pull/27) | Data of a thread was freed before the destructors of `thread_local` objects used it. Newer than 10, which is the same | `stable-2` |
+
+## Own changes
+
+These should go into the original, too.
+
+| What it corrects | Since |
+|---|---|
+| A genuine devkit stopped as it loaded a title, with a black picture and a dump: its debug kernel refuses the atomics of GCC (`lwarx`, `stwcx.`). `tools/elf2xex.py` no longer marks the code so that the kernel looks through it. The atomics are the same as on other consoles. A project with a packer of its own has to leave out 0x20 in the flags of the PE section itself | `stable-3` |
 
 35 is merged at `dbb1a05`. It contains 30, and also 9, 11, 16, 24, 25 and 26, on which they are based.
 

@@ -46,7 +46,7 @@ out once it returns, and at exit, as one left in place froze the console as the 
 | `xsdk_present_end()` | the frame queued, shown at a vblank once the GPU has finished it | | drawing |
 | `xsdk_present_reset(w, h, hz, interlaced, &fw, &fh)` | the output in another mode while the title runs, 0 by 0 the settings' mode, the display set up for it; the front buffers, their addresses and order kept | itself, or exit (the kernel's mode for the title ends with it) | drawing |
 | `xsdk_present_close()` | nothing: waits for the queued frames, closes the display, frees the buffers | | drawing |
-| `xsdk_gpu_close()` | nothing: the registers xsdk changed written back, the GPU XAM's again | | drawing |
+| `xsdk_gpu_close()` | nothing: the registers xsdk changed written back, the GPU XAM's again; on a thread other than the one that last kicked the GPU (an abort's exit), the GPU stops after what was kicked, nothing written to the ring and nothing freed | | drawing |
 
 The frame loop, as samples/hello runs it:
 

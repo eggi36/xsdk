@@ -19,7 +19,10 @@ all projects of eggi36 that use xsdk. Nothing is developed here: changes belong 
 35 is merged at `dbb1a05`. It contains 30, and also 9, 11, 16, 24, 25 and 26, on which they are based.
 
 Not tried by the authors of 35: leaving through "Xbox Home" in the guide, and interlaced outputs with it.
-The first tag follows after a test on a console.
+
+| Tag | Tried on a console |
+|---|---|
+| `stable-1` | 2027-01-01, with the menu of DashCompat 80, which only uses the files for the display (RGH, kernel 17559): 1080p over HDMI, and no HDMI. The guide shows, and the next program starts. Not tried: 720p and where notifications show |
 
 ## Use it in a project
 

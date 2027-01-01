@@ -27,7 +27,7 @@ Not tried by the authors of 35: leaving through "Xbox Home" in the guide, and in
 | Tag | Tried on a console |
 |---|---|
 | `stable-1` | 2027-01-01, with the menu of DashCompat 80, which only uses the files for the display (RGH, kernel 17559): 1080p over HDMI, and no HDMI. The guide shows, and the next program starts. Not tried: 720p and where notifications show |
-| `stable-2` | 2027-01-01, `xsdk_test` and `splash_check` (RGH, kernel 17559, 1080p over HDMI): 720 of 720 and 12 of 12 checks passed, among them those for the network, threads and files. The menu of DashCompat was only tried in an emulator with it. Not tried: closing a socket that another thread uses, and a program that another thread than the drawing one ends |
+| `stable-2` | 2027-01-01, `xsdk_test` and `splash_check` (RGH, kernel 17559, 1080p over HDMI): 720 of 720 and 12 of 12 checks passed, among them those for the network, threads and files. `notify_check` with a 720p output: 18 of 18, notifications show where they belong. The menu of DashCompat was only tried in an emulator with it. Not tried: closing a socket that another thread uses, and a program that another thread than the drawing one ends |
 
 ## Known limits
 

@@ -27,10 +27,11 @@ Not tried by the authors of 35: leaving through "Xbox Home" in the guide, and in
 | Tag | Tried on a console |
 |---|---|
 | `stable-1` | 2027-01-01, with the menu of DashCompat 80, which only uses the files for the display (RGH, kernel 17559): 1080p over HDMI, and no HDMI. The guide shows, and the next program starts. Not tried: 720p and where notifications show |
+| `stable-2` | 2027-01-01, `xsdk_test` and `splash_check` (RGH, kernel 17559, 1080p over HDMI): 720 of 720 and 12 of 12 checks passed, among them those for the network, threads and files. The menu of DashCompat was only tried in an emulator with it. Not tried: closing a socket that another thread uses, and a program that another thread than the drawing one ends |
 
 ## Known limits
 
-Found while reading 15 and 21, not corrected here:
+Found while reading 15 and 21, in `stable-2` and not corrected here:
 
 - End the splash (`xsdk_splash_end`) before `xsdk_gpu_close`. Otherwise its thread goes on, and the program can hang at its end.
   `_exit` and `xsdk_present_close` do that themselves.
@@ -42,7 +43,7 @@ Found while reading 15 and 21, not corrected here:
 ## Use it in a project
 
 ```
-git clone --branch stable-1 https://github.com/eggi36/xsdk
+git clone --branch stable-2 https://github.com/eggi36/xsdk
 ```
 
 - Name the tag in the documentation of the project, not `stable`, so that a build gives the same result later.

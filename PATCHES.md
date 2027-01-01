@@ -15,6 +15,9 @@ all projects of eggi36 that use xsdk. Nothing is developed here: changes belong 
 |---|---|---|
 | [30](https://github.com/xenosworks/xsdk/pull/30) | The guide did not show with 480i, 576i and 1080i. A console without a picture over HDMI has 480i or 576i. Also the letterbox on narrow screens, and a hang when a display comes on after the program | `stable-1` |
 | [35](https://github.com/xenosworks/xsdk/pull/35) | Notifications of the system were in the wrong place, and squashed, over pictures as large as the output. Adds `xsdk_display_set_mode` and `xsdk_present_reset` | `stable-1` |
+| [15](https://github.com/xenosworks/xsdk/pull/15) | The console could hang when one thread closed a socket that another one was using. File and socket slots were used again too early. Arguments that XAM does not accept are refused before. Contains 5 | `stable-2` |
+| [21](https://github.com/xenosworks/xsdk/pull/21) | The console could hang when another thread than the drawing one ended the program. Contains 14 | `stable-2` |
+| [27](https://github.com/xenosworks/xsdk/pull/27) | Data of a thread was freed before the destructors of `thread_local` objects used it. Newer than 10, which is the same | `stable-2` |
 
 35 is merged at `dbb1a05`. It contains 30, and also 9, 11, 16, 24, 25 and 26, on which they are based.
 
@@ -23,6 +26,17 @@ Not tried by the authors of 35: leaving through "Xbox Home" in the guide, and in
 | Tag | Tried on a console |
 |---|---|
 | `stable-1` | 2027-01-01, with the menu of DashCompat 80, which only uses the files for the display (RGH, kernel 17559): 1080p over HDMI, and no HDMI. The guide shows, and the next program starts. Not tried: 720p and where notifications show |
+
+## Known limits
+
+Found while reading 15 and 21, not corrected here:
+
+- End the splash (`xsdk_splash_end`) before `xsdk_gpu_close`. Otherwise its thread goes on, and the program can hang at its end.
+  `_exit` and `xsdk_present_close` do that themselves.
+- `recv` with `MSG_PEEK` keeps what the first call got, 256 bytes at most, and does not ask for more. Do not wait in a loop until
+  a peek returns enough. `recvfrom` does not support `MSG_PEEK`, and does not know what an earlier peek of `recv` has read.
+- `close` of a socket waits until other threads have left their calls with it. Calling `shutdown` before should end these; not tried.
+- A thread that draws in the destructor of a `thread_local` object counts as the drawing one after its end.
 
 ## Use it in a project
 
